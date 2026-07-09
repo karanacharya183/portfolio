@@ -20,8 +20,8 @@ export default function Footer() {
       }}
     >
       {/* Top section */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-16">
-        <div className="grid lg:grid-cols-3 gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-16">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12">
           {/* Brand */}
           <div>
             <h2
@@ -83,12 +83,15 @@ export default function Footer() {
                   karanacharya.kk@gmail.com
                 </span>
               </a>
-              <div className="flex items-start gap-3">
+              <a
+                href="tel:+919538720907"
+                className="flex items-start gap-3 group"
+              >
                 <Phone size={15} className="text-[#c47f18] mt-0.5 flex-shrink-0" />
-                <span className="font-raleway text-sm text-[#8b7050]">
-                  Available via Instagram DM &amp; Email
+                <span className="font-raleway text-sm text-[#8b7050] group-hover:text-[#c0a888] transition-colors">
+                  +91 95387 20907
                 </span>
-              </div>
+              </a>
             </div>
 
             <div className="mt-8">
@@ -110,10 +113,10 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div
-        className="px-6 lg:px-10 py-5"
+        className="px-4 sm:px-6 lg:px-10 py-4 sm:py-5"
         style={{ borderTop: '1px solid rgba(196,127,24,0.1)' }}
       >
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3">
           <p className="font-raleway text-xs text-[#4a3420]">
             &copy; {new Date().getFullYear()} Karan Acharya. All rights reserved.
           </p>

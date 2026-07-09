@@ -52,28 +52,28 @@ export default function Testimonials() {
     <section
       id="testimonials"
       ref={sectionRef}
-      className="relative py-24 lg:py-32"
+      className="relative py-16 sm:py-24 lg:py-32"
       style={{ background: '#0a0806' }}
     >
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         {/* Header */}
-        <div className="text-center mb-14">
+        <div className="text-center mb-10 sm:mb-14">
           <div className="flex items-center gap-4 mb-4 justify-center">
             <span className="w-12 h-px bg-[#c47f18]/40" />
             <span className="font-raleway text-xs text-[#c47f18] tracking-[0.35em] uppercase reveal">Testimonials</span>
             <span className="w-12 h-px bg-[#c47f18]/40" />
           </div>
-          <h2 className="reveal font-cinzel text-4xl lg:text-5xl font-bold text-[#f5ead8] mb-4">
+          <h2 className="reveal font-cinzel text-3xl sm:text-4xl lg:text-5xl font-bold text-[#f5ead8] mb-3 sm:mb-4">
             Words of the Devotees
           </h2>
         </div>
 
-        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
           {TESTIMONIALS.map(({ name, role, location, text }) => (
             <div
               key={name}
-              className="reveal flex flex-col p-6 transition-all duration-500"
+              className="reveal flex flex-col p-4 sm:p-6 transition-all duration-500"
               style={{
                 background: 'rgba(16,10,4,0.7)',
                 border: '1px solid rgba(196,127,24,0.15)',

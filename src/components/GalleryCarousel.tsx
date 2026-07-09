@@ -100,13 +100,13 @@ export default function GalleryCarousel({ items, onItemClick }: Props) {
                   src={item.src}
                   alt={item.title}
                   loading="lazy"
-                  className="w-full h-auto max-h-[75vh] object-contain bg-[#0a0806]"
+                  className="w-full h-auto max-h-[60vh] sm:max-h-[75vh] object-contain bg-[#0a0806]"
                 />
-                <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-[#080604]/90 to-transparent">
-                  <span className="font-raleway text-xs tracking-widest text-[#c47f18] uppercase">
+                <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 bg-gradient-to-t from-[#080604]/90 to-transparent">
+                  <span className="font-raleway text-[10px] sm:text-xs tracking-widest text-[#c47f18] uppercase">
                     {item.collection}
                   </span>
-                  <h3 className="font-cinzel text-base text-[#f5ead8] mt-1">
+                  <h3 className="font-cinzel text-sm sm:text-base text-[#f5ead8] mt-0.5 sm:mt-1">
                     {item.title}
                   </h3>
                 </div>
@@ -128,19 +128,19 @@ export default function GalleryCarousel({ items, onItemClick }: Props) {
                   playsInline
                   preload="metadata"
                   onPlay={() => handleVideoPlay(idx)}
-                  className="w-full max-h-[75vh] bg-[#0a0806]"
+                  className="w-full max-h-[60vh] sm:max-h-[75vh] bg-[#0a0806]"
                 />
-                <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 bg-[#080604]/80 pointer-events-none">
-                  <Play size={12} className="text-[#c47f18]" />
-                  <span className="font-raleway text-xs text-[#c47f18] tracking-wider uppercase">
+                <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 bg-[#080604]/80 pointer-events-none">
+                  <Play size={10} className="sm:w-3 sm:h-3 text-[#c47f18]" />
+                  <span className="font-raleway text-[10px] sm:text-xs text-[#c47f18] tracking-wider uppercase">
                     Video
                   </span>
                 </div>
-                <div className="p-4 bg-[#0a0806]">
-                  <span className="font-raleway text-xs tracking-widest text-[#c47f18] uppercase">
+                <div className="p-3 sm:p-4 bg-[#0a0806]">
+                  <span className="font-raleway text-[10px] sm:text-xs tracking-widest text-[#c47f18] uppercase">
                     {item.collection}
                   </span>
-                  <h3 className="font-cinzel text-base text-[#f5ead8] mt-1">
+                  <h3 className="font-cinzel text-sm sm:text-base text-[#f5ead8] mt-0.5 sm:mt-1">
                     {item.title}
                   </h3>
                 </div>
@@ -157,23 +157,23 @@ export default function GalleryCarousel({ items, onItemClick }: Props) {
             onClick={prev}
             disabled={current === 0}
             aria-label="Previous slide"
-            className="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center bg-[#080604]/80 border border-[#c47f18]/30 text-[#c47f18] hover:bg-[#c47f18]/20 hover:border-[#c47f18] transition-all disabled:opacity-30 disabled:cursor-default"
+            className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center bg-[#080604]/80 border border-[#c47f18]/30 text-[#c47f18] hover:bg-[#c47f18]/20 hover:border-[#c47f18] transition-all disabled:opacity-30 disabled:cursor-default"
           >
-            <ChevronLeft size={20} />
+            <ChevronLeft size={16} className="sm:w-5 sm:h-5" />
           </button>
           <button
             onClick={next}
             disabled={current === total - 1}
             aria-label="Next slide"
-            className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center bg-[#080604]/80 border border-[#c47f18]/30 text-[#c47f18] hover:bg-[#c47f18]/20 hover:border-[#c47f18] transition-all disabled:opacity-30 disabled:cursor-default"
+            className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center bg-[#080604]/80 border border-[#c47f18]/30 text-[#c47f18] hover:bg-[#c47f18]/20 hover:border-[#c47f18] transition-all disabled:opacity-30 disabled:cursor-default"
           >
-            <ChevronRight size={20} />
+            <ChevronRight size={16} className="sm:w-5 sm:h-5" />
           </button>
         </>
       )}
 
       {/* Dots */}
-      {total > 1 && (
+      {/* {total > 1 && (
         <div className="flex items-center justify-center gap-1.5 mt-6 flex-wrap">
           {items.map((_, i) => (
             <button
@@ -188,7 +188,7 @@ export default function GalleryCarousel({ items, onItemClick }: Props) {
             />
           ))}
         </div>
-      )}
+      )} */}
 
       {/* Counter */}
       <div className="text-center mt-3">

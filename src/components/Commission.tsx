@@ -46,7 +46,7 @@ export default function Commission() {
     <section
       id="commission"
       ref={sectionRef}
-      className="relative py-24 lg:py-32 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-32 overflow-hidden"
       style={{
         background: 'linear-gradient(180deg, #080604 0%, #100b04 50%, #080604 100%)',
       }}
@@ -69,18 +69,18 @@ export default function Commission() {
         }}
       />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 lg:px-10">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-10">
         {/* Header */}
-        <div className="text-center mb-14">
+        <div className="text-center mb-10 sm:mb-14">
           <div className="flex items-center gap-4 mb-4 justify-center">
             <span className="w-12 h-px bg-[#c47f18]/40" />
             <span className="font-raleway text-xs text-[#c47f18] tracking-[0.35em] uppercase reveal">Commission</span>
             <span className="w-12 h-px bg-[#c47f18]/40" />
           </div>
-          <h2 className="reveal font-cinzel text-4xl lg:text-5xl font-bold text-[#f5ead8] mb-4">
+          <h2 className="reveal font-cinzel text-3xl sm:text-4xl lg:text-5xl font-bold text-[#f5ead8] mb-3 sm:mb-4">
             Commission a Sacred Artwork
           </h2>
-          <p className="reveal font-raleway font-light text-[#8b7050] max-w-lg mx-auto text-base">
+          <p className="reveal font-raleway font-light text-[#8b7050] max-w-lg mx-auto text-sm sm:text-base px-2">
             Begin your journey toward owning a timeless piece of mythological art.
             Share your vision and Karan Acharya will bring it to life.
           </p>
@@ -118,7 +118,7 @@ export default function Commission() {
 
           {/* Right — form */}
           <div
-            className="reveal lg:col-span-3 p-8"
+            className="reveal lg:col-span-3 p-5 sm:p-8"
             style={{
               background: 'rgba(16,10,4,0.8)',
               border: '1px solid rgba(196,127,24,0.25)',

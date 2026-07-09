@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 
 const STATS = [
-  { value: 670, suffix: 'K+', label: 'Instagram Followers', detail: '@karanacharya.kk' },
-  { value: 1656, suffix: '+', label: 'Artworks Created', detail: 'Canvas & Murals' },
-  { value: 8, suffix: '+', label: 'Years of Mastery', detail: 'Dedicated Practice' },
-  { value: 100, suffix: '+', label: 'Commissioned Works', detail: 'Worldwide Clients' },
+  { value: 1.03, suffix: 'M+', label: 'Social Media Followers', detail: 'Instagram, Facebook, X & LinkedIn' },
+  { value: 3300, suffix: '+', label: 'Original Artworks', detail: 'Canvas & Murals' },
+  { value: 30, suffix: '+', label: 'Years of Mastery', detail: 'Artistic Experience' },
+  { value: 2500, suffix: '+', label: 'Commissioned Projects', detail: 'Worldwide Clients' },
 ];
 
 function useCountUp(target: number, duration = 1600, active: boolean) {
@@ -19,7 +19,7 @@ function useCountUp(target: number, duration = 1600, active: boolean) {
         setCount(target);
         clearInterval(timer);
       } else {
-        setCount(Math.floor(start));
+        setCount(Math.floor(start * 100) / 100);
       }
     }, 16);
     return () => clearInterval(timer);
@@ -27,16 +27,21 @@ function useCountUp(target: number, duration = 1600, active: boolean) {
   return count;
 }
 
+function formatCount(value: number, target: number): string {
+  if (target < 10) return value.toFixed(2);
+  return Math.floor(value).toLocaleString();
+}
+
 function StatCard({ value, suffix, label, detail, active }: typeof STATS[0] & { active: boolean }) {
   const count = useCountUp(value, 1600, active);
   return (
-    <div className="text-center py-10 px-6 relative group" style={{ borderRight: '1px solid rgba(196,127,24,0.12)' }}>
+    <div className="text-center py-6 sm:py-10 px-3 sm:px-6 relative group" style={{ borderRight: '1px solid rgba(196,127,24,0.12)' }}>
       <div
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
         style={{ background: 'radial-gradient(ellipse at center, rgba(196,127,24,0.05) 0%, transparent 70%)' }}
       />
       <div
-        className="font-cinzel text-5xl lg:text-6xl font-bold mb-2"
+        className="font-cinzel text-2xl sm:text-4xl lg:text-6xl font-bold mb-1 sm:mb-2"
         style={{
           background: 'linear-gradient(135deg, #e09c28, #f2d48e, #c47f18)',
           WebkitBackgroundClip: 'text',
@@ -44,10 +49,10 @@ function StatCard({ value, suffix, label, detail, active }: typeof STATS[0] & { 
           backgroundClip: 'text',
         }}
       >
-        {count}{suffix}
+        {formatCount(count, value)}{suffix}
       </div>
-      <div className="font-cinzel text-base text-[#f5ead8] mb-1">{label}</div>
-      <div className="font-raleway text-xs text-[#8b7050] tracking-wider">{detail}</div>
+      <div className="font-cinzel text-xs sm:text-sm lg:text-base text-[#f5ead8] mb-0.5 sm:mb-1">{label}</div>
+      <div className="font-raleway text-[9px] sm:text-[10px] lg:text-xs text-[#8b7050] tracking-wider hidden sm:block">{detail}</div>
     </div>
   );
 }
@@ -77,7 +82,6 @@ export default function Stats() {
         borderBottom: '1px solid rgba(196,127,24,0.2)',
       }}
     >
-      {/* Ambient glow */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{

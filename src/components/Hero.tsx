@@ -99,25 +99,25 @@ export default function Hero() {
       />
 
       {/* Decorative corner ornaments */}
-      <div className="absolute top-20 left-8 w-24 h-24 border-l-2 border-t-2 border-[#c47f18]/30" />
-      <div className="absolute top-20 right-8 w-24 h-24 border-r-2 border-t-2 border-[#c47f18]/30" />
-      <div className="absolute bottom-16 left-8 w-24 h-24 border-l-2 border-b-2 border-[#c47f18]/30" />
-      <div className="absolute bottom-16 right-8 w-24 h-24 border-r-2 border-b-2 border-[#c47f18]/30" />
+      <div className="absolute top-20 left-4 sm:left-8 w-12 h-12 sm:w-24 sm:h-24 border-l-2 border-t-2 border-[#c47f18]/30" />
+      <div className="absolute top-20 right-4 sm:right-8 w-12 h-12 sm:w-24 sm:h-24 border-r-2 border-t-2 border-[#c47f18]/30" />
+      <div className="absolute bottom-16 left-4 sm:left-8 w-12 h-12 sm:w-24 sm:h-24 border-l-2 border-b-2 border-[#c47f18]/30" />
+      <div className="absolute bottom-16 right-4 sm:right-8 w-12 h-12 sm:w-24 sm:h-24 border-r-2 border-b-2 border-[#c47f18]/30" />
 
       {/* Main content */}
-      <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
+      <div className="relative z-10 text-center px-4 sm:px-6 max-w-5xl mx-auto">
         {/* Eyebrow */}
-        <div className="flex items-center justify-center gap-4 mb-6">
-          <span className="w-12 h-px bg-[#c47f18]/60" />
-          <span className="font-raleway text-[#c47f18] text-xs tracking-[0.35em] uppercase">
+        <div className="flex items-center justify-center gap-3 sm:gap-4 mb-4 sm:mb-6">
+          <span className="w-8 sm:w-12 h-px bg-[#c47f18]/60" />
+          <span className="font-raleway text-[#c47f18] text-[10px] sm:text-xs tracking-[0.25em] sm:tracking-[0.35em] uppercase">
             Mythological &amp; Devotional Artist
           </span>
-          <span className="w-12 h-px bg-[#c47f18]/60" />
+          <span className="w-8 sm:w-12 h-px bg-[#c47f18]/60" />
         </div>
 
         {/* Name */}
         <h1
-          className="font-cinzel-deco text-5xl sm:text-7xl lg:text-8xl xl:text-9xl font-bold leading-none mb-2"
+          className="font-cinzel-deco text-4xl sm:text-7xl lg:text-8xl xl:text-9xl font-bold leading-none mb-2"
           style={{
             color: '#f5ead8',
             textShadow: '0 0 60px rgba(196, 127, 24, 0.4), 0 4px 8px rgba(0,0,0,0.9)',
@@ -126,7 +126,7 @@ export default function Hero() {
           Karan
         </h1>
         <h1
-          className="font-cinzel-deco text-5xl sm:text-7xl lg:text-8xl xl:text-9xl font-bold leading-none mb-8"
+          className="font-cinzel-deco text-4xl sm:text-7xl lg:text-8xl xl:text-9xl font-bold leading-none mb-6 sm:mb-8"
           style={{
             background: 'linear-gradient(135deg, #e09c28 0%, #f2d48e 50%, #c47f18 100%)',
             WebkitBackgroundClip: 'text',
@@ -149,21 +149,21 @@ export default function Hero() {
         </div>
 
         {/* Tagline */}
-        <p className="font-raleway font-light text-[#c0a888] text-base sm:text-lg tracking-[0.12em] mb-4 max-w-2xl mx-auto">
+        <p className="font-raleway font-light text-[#c0a888] text-sm sm:text-lg tracking-[0.08em] sm:tracking-[0.12em] mb-4 max-w-2xl mx-auto px-2">
           Bringing the divine to life through vibrant canvas, monumental murals,
           <br className="hidden sm:block" /> and sacred storytelling in every brushstroke.
         </p>
 
         {/* Stats row */}
-        <div className="flex items-center justify-center gap-8 sm:gap-12 mt-8 mb-10">
+        <div className="flex items-center justify-center gap-6 sm:gap-12 mt-6 sm:mt-8 mb-8 sm:mb-10">
           {[
-            { value: '670K+', label: 'Followers' },
-            { value: '1656+', label: 'Artworks' },
-            { value: '8+', label: 'Years' },
+            { value: '1.03M+', label: 'Followers' },
+            { value: '3300+', label: 'Artworks' },
+            { value: '30+', label: 'Years' },
           ].map(({ value, label }) => (
             <div key={label} className="text-center">
-              <div className="font-cinzel text-xl sm:text-2xl font-bold text-[#e09c28]">{value}</div>
-              <div className="font-raleway text-xs tracking-widest text-[#8b7050] uppercase mt-1">{label}</div>
+              <div className="font-cinzel text-lg sm:text-2xl font-bold text-[#e09c28]">{value}</div>
+              <div className="font-raleway text-[10px] sm:text-xs tracking-widest text-[#8b7050] uppercase mt-1">{label}</div>
             </div>
           ))}
         </div>
@@ -172,7 +172,7 @@ export default function Hero() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
             href="#gallery"
-            className="px-8 py-4 font-raleway text-sm tracking-[0.2em] uppercase text-[#080604] transition-all duration-300 hover:scale-105"
+            className="px-6 sm:px-8 py-3 sm:py-4 font-raleway text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-[#080604] transition-all duration-300 hover:scale-105"
             style={{
               background: 'linear-gradient(135deg, #e09c28, #c47f18)',
               boxShadow: '0 0 30px rgba(196, 127, 24, 0.4)',
@@ -182,7 +182,7 @@ export default function Hero() {
           </a>
           <a
             href="#commission"
-            className="px-8 py-4 font-raleway text-sm tracking-[0.2em] uppercase text-[#c47f18] border border-[#c47f18]/60 hover:border-[#c47f18] hover:bg-[#c47f18]/10 transition-all duration-300"
+            className="px-6 sm:px-8 py-3 sm:py-4 font-raleway text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-[#c47f18] border border-[#c47f18]/60 hover:border-[#c47f18] hover:bg-[#c47f18]/10 transition-all duration-300"
           >
             Commission Art
           </a>

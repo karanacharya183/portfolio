@@ -92,6 +92,16 @@
   background: #c47f18;
 }
 
+/* Tap highlight on mobile */
+@media (max-width: 640px) {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
 /* Selection */
 ::selection {
   background: rgba(196, 127, 24, 0.3);
