@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Instagram, ExternalLink, Award, Palette, Users, Star } from 'lucide-react';
+import { Instagram, ExternalLink, Award, Palette, Users, Star, Facebook, Twitter } from 'lucide-react';
 
 const CAREER_HIGHLIGHTS = [
   { icon: Palette, text: '30+ Years of Artistic Experience' },
@@ -131,7 +131,7 @@ export default function About() {
             </div>
 
             {/* Social links */}
-            <div className="reveal flex gap-3 sm:gap-4 flex-wrap">
+            <div className="reveal flex gap-3 sm:gap-4 flex-wrap items-center">
               <a
                 href="https://www.instagram.com/karanacharya.kk"
                 target="_blank"
@@ -139,7 +139,25 @@ export default function About() {
                 className="flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 font-raleway text-[10px] sm:text-xs tracking-widest uppercase text-[#c47f18] border border-[#c47f18]/40 hover:bg-[#c47f18]/10 hover:border-[#c47f18] transition-all duration-300"
               >
                 <Instagram size={14} />
-                @karanacharya.kk
+                Instagram
+              </a>
+              <a
+                href="https://www.facebook.com/krishna.acharya.865156/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 font-raleway text-[10px] sm:text-xs tracking-widest uppercase text-[#c47f18] border border-[#c47f18]/40 hover:bg-[#c47f18]/10 hover:border-[#c47f18] transition-all duration-300"
+              >
+                <Facebook size={14} />
+                Facebook
+              </a>
+              <a
+                href="https://x.com/karanacharya7"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 font-raleway text-[10px] sm:text-xs tracking-widest uppercase text-[#c47f18] border border-[#c47f18]/40 hover:bg-[#c47f18]/10 hover:border-[#c47f18] transition-all duration-300"
+              >
+                <Twitter size={14} />
+                X
               </a>
               <a
                 href="#commission"

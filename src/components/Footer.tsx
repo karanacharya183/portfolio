@@ -1,4 +1,4 @@
-import { Instagram, Mail, Phone } from 'lucide-react';
+import { Instagram, Mail, Phone, Facebook, Twitter } from 'lucide-react';
 
 const NAV = [
   { label: 'About', href: '#about' },
@@ -41,15 +41,35 @@ export default function Footer() {
             <p className="font-raleway font-light text-[#8b7050] text-sm leading-relaxed mb-6 max-w-xs">
               Breathing the divine into canvas and stone — one sacred brushstroke at a time.
             </p>
-            <a
-              href="https://www.instagram.com/karanacharya.kk"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-[#c47f18] hover:text-[#e09c28] transition-colors"
-            >
-              <Instagram size={18} />
-              <span className="font-raleway text-xs tracking-wider">@karanacharya.kk</span>
-            </a>
+            <div className="flex items-center gap-3">
+              <a
+                href="https://www.instagram.com/karanacharya.kk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 flex items-center justify-center text-[#c47f18] hover:text-[#e09c28] border border-[#c47f18]/30 hover:border-[#c47f18] transition-all"
+                aria-label="Instagram"
+              >
+                <Instagram size={16} />
+              </a>
+              <a
+                href="https://www.facebook.com/krishna.acharya.865156/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 flex items-center justify-center text-[#c47f18] hover:text-[#e09c28] border border-[#c47f18]/30 hover:border-[#c47f18] transition-all"
+                aria-label="Facebook"
+              >
+                <Facebook size={16} />
+              </a>
+              <a
+                href="https://x.com/karanacharya7"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 flex items-center justify-center text-[#c47f18] hover:text-[#e09c28] border border-[#c47f18]/30 hover:border-[#c47f18] transition-all"
+                aria-label="X (Twitter)"
+              >
+                <Twitter size={16} />
+              </a>
+            </div>
           </div>
 
           {/* Navigation */}
