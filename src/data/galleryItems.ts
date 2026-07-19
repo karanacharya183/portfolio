@@ -6,6 +6,91 @@ export interface GalleryItem {
   title: string;
 }
 
+export const previewItems: GalleryItem[] = [
+  {
+    "type": "video",
+    "src": "/gallery/sri-ram-sabha/img-0557.mp4",
+    "poster": "/gallery/sri-ram-sabha/img-0557-poster.webp",
+    "collection": "Sri Ram Sabha",
+    "title": "Sri Ram Sabha"
+  },
+  {
+    "type": "image",
+    "src": "/gallery/guruvayurappan-oil-painting/img-1621.webp",
+    "collection": "Guruvayurappan Oil Painting",
+    "title": "Guruvayurappan Oil Painting"
+  },
+  {
+    "type": "video",
+    "src": "/gallery/sri-ram-sabha/img-0561.mp4",
+    "poster": "/gallery/sri-ram-sabha/img-0561-poster.webp",
+    "collection": "Sri Ram Sabha",
+    "title": "Sri Ram Sabha"
+  },
+  {
+    "type": "image",
+    "src": "/gallery/guruvayurappan-oil-painting/img-1622.webp",
+    "collection": "Guruvayurappan Oil Painting",
+    "title": "Guruvayurappan Oil Painting"
+  },
+  {
+    "type": "video",
+    "src": "/gallery/sri-ram-sabha/img-0586.mp4",
+    "poster": "/gallery/sri-ram-sabha/img-0586-poster.webp",
+    "collection": "Sri Ram Sabha",
+    "title": "Sri Ram Sabha"
+  },
+  {
+    "type": "image",
+    "src": "/gallery/sri-ram-sabha/img-1737.webp",
+    "collection": "Sri Ram Sabha",
+    "title": "Sri Ram Sabha"
+  },
+  {
+    "type": "video",
+    "src": "/gallery/sri-ram-sabha/img-1050.mp4",
+    "poster": "/gallery/sri-ram-sabha/img-1050-poster.webp",
+    "collection": "Sri Ram Sabha",
+    "title": "Sri Ram Sabha"
+  },
+
+
+  {
+    "type": "image",
+    "src": "/gallery/guruvayurappan-oil-painting/img-1623-1.webp",
+    "collection": "Guruvayurappan Oil Painting",
+    "title": "Guruvayurappan Oil Painting"
+  },
+  {
+    "type": "video",
+    "src": "/gallery/embossed-hanuman/img-8502.mp4",
+    "poster": "/gallery/embossed-hanuman/img-8502-poster.webp",
+    "collection": "Embossed Hanuman",
+    "title": "Embossed Hanuman"
+  },
+  {
+    "type": "video",
+    "src": "/gallery/krishnaarjuna/img-9284.mp4",
+    "poster": "/gallery/krishnaarjuna/img-9284-poster.webp",
+    "collection": "Krishnaarjuna",
+    "title": "Krishnaarjuna"
+  },
+  {
+    "type": "video",
+    "src": "/gallery/peacock/img-8267.mp4",
+    "poster": "/gallery/peacock/img-8267-poster.webp",
+    "collection": "Peacock",
+    "title": "Peacock"
+  },
+  {
+    "type": "video",
+    "src": "/gallery/sri-ram-sabha/img-0523.mp4",
+    "poster": "/gallery/sri-ram-sabha/img-0523-poster.webp",
+    "collection": "Sri Ram Sabha",
+    "title": "Sri Ram Sabha"
+  },
+];
+
 export const galleryItems: GalleryItem[] = [
   {
     "type": "image",

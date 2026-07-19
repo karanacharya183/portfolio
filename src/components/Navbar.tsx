@@ -1,23 +1,46 @@
 import { useState, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
-const NAV_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'Services', href: '#services' },
-  { label: 'Process', href: '#process' },
-  { label: 'Contact', href: '#contact' },
+const ANCHOR_LINKS = [
+  { label: 'About', hash: '#about' },
+  { label: 'Services', hash: '#services' },
+  { label: 'Process', hash: '#process' },
+  { label: 'Contact', hash: '#contact' },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const isHome = location.pathname === '/';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  const handleAnchorClick = (hash: string) => {
+    setMenuOpen(false);
+    if (isHome) {
+      const el = document.querySelector(hash);
+      el?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate('/' + hash);
+    }
+  };
+
+  const handleLogoClick = () => {
+    setMenuOpen(false);
+    if (isHome) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      navigate('/');
+    }
+  };
 
   return (
     <nav
@@ -29,30 +52,36 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
         {/* Logo */}
-        <a
-          href="#home"
-          className="font-cinzel text-lg lg:text-xl tracking-[0.2em] text-[#c47f18] hover:text-[#e09c28] transition-colors duration-300"
+        <button
+          onClick={handleLogoClick}
+          className="font-cinzel text-lg lg:text-xl tracking-[0.2em] text-[#c47f18] hover:text-[#e09c28] transition-colors duration-300 bg-transparent border-none cursor-pointer"
         >
           KARAN ACHARYA
-        </a>
+        </button>
 
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-8">
-          {NAV_LINKS.map(({ label, href }) => (
-            <a
+          {ANCHOR_LINKS.map(({ label, hash }) => (
+            <button
               key={label}
-              href={href}
-              className="font-raleway text-xs tracking-[0.18em] uppercase text-[#c0a888] hover:text-[#e09c28] transition-colors duration-300"
+              onClick={() => handleAnchorClick(hash)}
+              className="font-raleway text-xs tracking-[0.18em] uppercase text-[#c0a888] hover:text-[#e09c28] transition-colors duration-300 bg-transparent border-none cursor-pointer"
             >
               {label}
-            </a>
+            </button>
           ))}
-          <a
-            href="#commission"
-            className="px-5 py-2.5 border border-[#c47f18] text-[#c47f18] font-raleway text-xs tracking-[0.18em] uppercase hover:bg-[#c47f18] hover:text-[#080604] transition-all duration-300 clip-corner"
+          <Link
+            to="/gallery"
+            className="font-raleway text-xs tracking-[0.18em] uppercase text-[#c0a888] hover:text-[#e09c28] transition-colors duration-300"
+          >
+            Gallery
+          </Link>
+          <button
+            onClick={() => handleAnchorClick('#commission')}
+            className="px-5 py-2.5 border border-[#c47f18] text-[#c47f18] font-raleway text-xs tracking-[0.18em] uppercase hover:bg-[#c47f18] hover:text-[#080604] transition-all duration-300 clip-corner bg-transparent cursor-pointer"
           >
             Commission
-          </a>
+          </button>
         </div>
 
         {/* Mobile toggle */}
@@ -73,23 +102,28 @@ export default function Navbar() {
         style={{ background: 'rgba(8,6,4,0.98)' }}
       >
         <div className="px-6 pb-6 pt-2 border-t border-[#c47f18]/20">
-          {NAV_LINKS.map(({ label, href }) => (
-            <a
+          {ANCHOR_LINKS.map(({ label, hash }) => (
+            <button
               key={label}
-              href={href}
-              onClick={() => setMenuOpen(false)}
-              className="block py-3 font-raleway text-xs tracking-[0.18em] uppercase text-[#c0a888] hover:text-[#e09c28] border-b border-[#c47f18]/10 transition-colors"
+              onClick={() => handleAnchorClick(hash)}
+              className="block w-full text-left py-3 font-raleway text-xs tracking-[0.18em] uppercase text-[#c0a888] hover:text-[#e09c28] border-b border-[#c47f18]/10 transition-colors bg-transparent border-x-0 border-t-0 cursor-pointer"
             >
               {label}
-            </a>
+            </button>
           ))}
-          <a
-            href="#commission"
+          <Link
+            to="/gallery"
             onClick={() => setMenuOpen(false)}
-            className="mt-4 block text-center py-3 border border-[#c47f18] text-[#c47f18] font-raleway text-xs tracking-[0.18em] uppercase hover:bg-[#c47f18] hover:text-[#080604] transition-all duration-300"
+            className="block py-3 font-raleway text-xs tracking-[0.18em] uppercase text-[#c0a888] hover:text-[#e09c28] border-b border-[#c47f18]/10 transition-colors"
+          >
+            Gallery
+          </Link>
+          <button
+            onClick={() => handleAnchorClick('#commission')}
+            className="mt-4 block w-full text-center py-3 border border-[#c47f18] text-[#c47f18] font-raleway text-xs tracking-[0.18em] uppercase hover:bg-[#c47f18] hover:text-[#080604] transition-all duration-300 bg-transparent cursor-pointer"
           >
             Commission Art
-          </a>
+          </button>
         </div>
       </div>
     </nav>

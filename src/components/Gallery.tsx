@@ -1,31 +1,19 @@
-import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
-import { galleryItems, type GalleryItem } from '../data/galleryItems';
-import GalleryCarousel from './GalleryCarousel';
-
-const COLLECTIONS = ['All', ...Array.from(new Set(galleryItems.map((i) => i.collection)))];
+import { useEffect, useRef, useState, useCallback } from 'react';
+import { Link } from 'react-router-dom';
+import { X, ChevronLeft, ChevronRight, ArrowRight, Play } from 'lucide-react';
+import { previewItems, type GalleryItem } from '../data/galleryItems';
 
 export default function Gallery() {
-  const [active, setActive] = useState('All');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   const lightboxVideoRef = useRef<HTMLVideoElement | null>(null);
 
-  const filtered = useMemo(
-    () => (active === 'All' ? galleryItems : galleryItems.filter((i) => i.collection === active)),
-    [active],
-  );
-
   const lightboxItem: GalleryItem | null =
-    lightboxIdx !== null ? filtered[lightboxIdx] ?? null : null;
+    lightboxIdx !== null ? previewItems[lightboxIdx] ?? null : null;
 
-  const openLightbox = useCallback(
-    (item: GalleryItem) => {
-      const idx = filtered.indexOf(item);
-      if (idx !== -1) setLightboxIdx(idx);
-    },
-    [filtered],
-  );
+  const openLightbox = useCallback((idx: number) => {
+    setLightboxIdx(idx);
+  }, []);
 
   const closeLightbox = useCallback(() => {
     lightboxVideoRef.current?.pause();
@@ -38,11 +26,11 @@ export default function Gallery() {
       setLightboxIdx((prev) => {
         if (prev === null) return null;
         const next = prev + dir;
-        if (next < 0 || next >= filtered.length) return prev;
+        if (next < 0 || next >= previewItems.length) return prev;
         return next;
       });
     },
-    [filtered.length],
+    [],
   );
 
   useEffect(() => {
@@ -109,43 +97,73 @@ export default function Gallery() {
           </p>
         </div>
 
-        {/* Collection filter tabs */}
-        <div className="reveal flex items-center gap-2 mb-8 sm:mb-12 flex-wrap justify-center overflow-x-auto pb-2">
-          {COLLECTIONS.map((col) => (
+        {/* Grid */}
+        <div className="reveal grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          {previewItems.map((item, idx) => (
             <button
-              key={col}
-              onClick={() => setActive(col)}
-              className={`px-3 sm:px-5 py-1.5 sm:py-2 font-raleway text-[10px] sm:text-xs tracking-[0.15em] sm:tracking-[0.2em] uppercase transition-all duration-300 whitespace-nowrap flex-shrink-0 ${
-                active === col
-                  ? 'text-[#080604]'
-                  : 'text-[#8b7050] border border-[#c47f18]/20 hover:border-[#c47f18]/60 hover:text-[#c47f18]'
-              }`}
-              style={
-                active === col
-                  ? { background: 'linear-gradient(135deg, #e09c28, #c47f18)' }
-                  : {}
-              }
+              key={item.src}
+              onClick={() => openLightbox(idx)}
+              className="reveal group relative overflow-hidden cursor-pointer focus:outline-none"
+              style={{ border: '1px solid rgba(196,127,24,0.15)' }}
             >
-              {col}
+              <div className="aspect-square overflow-hidden">
+                {item.type === 'image' ? (
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                ) : (
+                  <div className="relative w-full h-full bg-[#0a0806]">
+                    {item.poster ? (
+                      <img
+                        src={item.poster}
+                        alt={item.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-[#100b04]">
+                        <Play size={32} className="text-[#c47f18]/50" />
+                      </div>
+                    )}
+                    <div className="absolute top-2 left-2 flex items-center gap-1 px-2 py-0.5 bg-[#080604]/80 pointer-events-none">
+                      <Play size={10} className="text-[#c47f18]" />
+                      <span className="font-raleway text-[9px] text-[#c47f18] tracking-wider uppercase">
+                        Video
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080604]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute bottom-0 left-0 right-0 p-2 sm:p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                <span className="font-raleway text-[9px] sm:text-[10px] tracking-widest text-[#c47f18] uppercase">
+                  {item.collection}
+                </span>
+                <h3 className="font-cinzel text-xs sm:text-sm text-[#f5ead8] mt-0.5 line-clamp-1">
+                  {item.title}
+                </h3>
+              </div>
+              <div className="absolute inset-0 border-2 border-[#c47f18]/0 group-hover:border-[#c47f18]/50 transition-all duration-300 pointer-events-none" />
             </button>
           ))}
         </div>
 
-        {/* Carousel */}
-        <div className="reveal">
-          <GalleryCarousel items={filtered} onItemClick={openLightbox} />
-        </div>
-
-        {/* CTA */}
-        <div className="reveal text-center mt-8 sm:mt-12">
-          <a
-            href="https://www.instagram.com/karanacharya.kk"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 sm:gap-3 px-5 sm:px-8 py-3 sm:py-4 font-raleway text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-[#c47f18] border border-[#c47f18]/40 hover:bg-[#c47f18]/10 hover:border-[#c47f18] transition-all duration-300"
+        {/* View Gallery CTA */}
+        <div className="reveal text-center mt-10 sm:mt-14">
+          <Link
+            to="/gallery"
+            className="inline-flex items-center gap-2 sm:gap-3 px-6 sm:px-8 py-3 sm:py-4 font-raleway text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-[#080604] transition-all duration-300 hover:scale-105"
+            style={{
+              background: 'linear-gradient(135deg, #e09c28, #c47f18)',
+              boxShadow: '0 0 30px rgba(196, 127, 24, 0.3)',
+            }}
           >
-            View Full Portfolio on Instagram
-          </a>
+            View Full Gallery
+            <ArrowRight size={16} />
+          </Link>
         </div>
       </div>
 
@@ -156,7 +174,6 @@ export default function Gallery() {
           style={{ background: 'rgba(4,3,2,0.96)' }}
           onClick={closeLightbox}
         >
-          {/* Close */}
           <button
             className="absolute top-4 right-4 sm:top-6 sm:right-6 text-[#c47f18] hover:text-[#f5ead8] transition-colors z-10"
             onClick={closeLightbox}
@@ -165,7 +182,6 @@ export default function Gallery() {
             <X size={24} className="sm:w-7 sm:h-7" />
           </button>
 
-          {/* Prev */}
           {lightboxIdx > 0 && (
             <button
               className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-12 sm:h-12 flex items-center justify-center bg-[#080604]/80 border border-[#c47f18]/30 text-[#c47f18] hover:bg-[#c47f18]/20 hover:border-[#c47f18] transition-all"
@@ -176,8 +192,7 @@ export default function Gallery() {
             </button>
           )}
 
-          {/* Next */}
-          {lightboxIdx < filtered.length - 1 && (
+          {lightboxIdx < previewItems.length - 1 && (
             <button
               className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-12 sm:h-12 flex items-center justify-center bg-[#080604]/80 border border-[#c47f18]/30 text-[#c47f18] hover:bg-[#c47f18]/20 hover:border-[#c47f18] transition-all"
               onClick={(e) => { e.stopPropagation(); goLightbox(1); }}
@@ -187,7 +202,6 @@ export default function Gallery() {
             </button>
           )}
 
-          {/* Content */}
           <div
             className="relative max-w-5xl w-full max-h-[90vh] flex flex-col items-center"
             onClick={(e) => e.stopPropagation()}
@@ -218,7 +232,7 @@ export default function Gallery() {
               </span>
               <h3 className="font-cinzel text-base sm:text-xl text-[#f5ead8] mt-1">{lightboxItem.title}</h3>
               <span className="font-raleway text-[10px] sm:text-xs text-[#8b7050] tracking-wider mt-2 inline-block">
-                {lightboxIdx + 1} / {filtered.length}
+                {lightboxIdx + 1} / {previewItems.length}
               </span>
             </div>
           </div>
