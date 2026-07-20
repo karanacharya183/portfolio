@@ -37,6 +37,14 @@ export default function App() {
         <Route path="/gallery" element={<GalleryPage />} />
       </Routes>
       <Footer />
+      <a
+        href="https://wa.me/919538720907?text=Hi%20there%2C%20I%20visited%20your%20website%20and%20have%20a%20query."
+        className="fixed bottom-4 right-4 z-50 rounded-full p-2 transition-all duration-300 hover:scale-125"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img src="../public/WhatsApp.webp" alt="Chat on WhatsApp" className="w-10 h-10 object-contain" />
+      </a>
     </div>
   );
 }
