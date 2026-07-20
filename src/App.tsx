@@ -43,7 +43,7 @@ export default function App() {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <img src="../public/WhatsApp.webp" alt="Chat on WhatsApp" className="w-10 h-10 object-contain" />
+        <img src="/WhatsApp.webp" alt="Chat on WhatsApp" className="w-10 h-10 object-contain" />
       </a>
     </div>
   );
