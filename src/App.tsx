@@ -11,6 +11,7 @@ import Videos from './components/Videos';
 import Commission from './components/Commission';
 import Footer from './components/Footer';
 import GalleryPage from './pages/GalleryPage';
+import AdminPage from './pages/AdminPage';
 
 function HomePage() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/admin" element={<AdminPage />} />
       </Routes>
       <Footer />
       <a

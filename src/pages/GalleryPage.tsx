@@ -1,9 +1,8 @@
 import { useEffect, useState, useMemo, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { X, ChevronLeft, ChevronRight, ArrowLeft, Play } from 'lucide-react';
-import { galleryItems, type GalleryItem } from '../data/galleryItems';
-
-const COLLECTIONS = ['All', ...Array.from(new Set(galleryItems.map((i) => i.collection)))];
+import { type GalleryItem } from '../data/galleryItems';
+import { useGalleryItems } from '../hooks/useGalleryItems';
 
 function GalleryTile({
   item,
@@ -88,13 +87,19 @@ function GalleryTile({
 }
 
 export default function GalleryPage() {
+  const { items: galleryItems, loading } = useGalleryItems();
   const [active, setActive] = useState('All');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const lightboxVideoRef = useRef<HTMLVideoElement | null>(null);
 
+  const collections = useMemo(
+    () => ['All', ...Array.from(new Set(galleryItems.map((i) => i.collection)))],
+    [galleryItems],
+  );
+
   const filtered = useMemo(
     () => (active === 'All' ? galleryItems : galleryItems.filter((i) => i.collection === active)),
-    [active],
+    [active, galleryItems],
   );
 
   const lightboxItem: GalleryItem | null =
@@ -185,7 +190,7 @@ export default function GalleryPage() {
 
         {/* Collection filter tabs */}
         <div className="flex items-center gap-2 mb-8 sm:mb-12 flex-wrap justify-center overflow-x-auto pb-2">
-          {COLLECTIONS.map((col) => (
+          {collections.map((col) => (
             <button
               key={col}
               onClick={() => setActive(col)}
@@ -224,7 +229,13 @@ export default function GalleryPage() {
           ))}
         </div>
 
-        {filtered.length === 0 && (
+        {loading && filtered.length === 0 && (
+          <p className="text-center font-raleway text-[#8b7050] text-sm py-16">
+            Loading artworks…
+          </p>
+        )}
+
+        {!loading && filtered.length === 0 && (
           <p className="text-center font-raleway text-[#8b7050] text-sm py-16">
             No artworks in this collection.
           </p>

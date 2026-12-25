@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { X, ChevronLeft, ChevronRight, ArrowRight, Play } from 'lucide-react';
-import { previewItems, type GalleryItem } from '../data/galleryItems';
+import { type GalleryItem } from '../data/galleryItems';
+import { useGalleryItems } from '../hooks/useGalleryItems';
 
 export default function Gallery() {
+  const { items: previewItems } = useGalleryItems(true);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   const lightboxVideoRef = useRef<HTMLVideoElement | null>(null);
@@ -30,7 +32,7 @@ export default function Gallery() {
         return next;
       });
     },
-    [],
+    [previewItems.length],
   );
 
   useEffect(() => {
@@ -48,7 +50,7 @@ export default function Gallery() {
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
-  }, []);
+  }, [previewItems.length]);
 
   useEffect(() => {
     if (lightboxIdx !== null) {
