@@ -113,10 +113,111 @@ export async function createGalleryItem(
 }
 
 /** Delete a gallery item row by id. */
+
 export async function deleteGalleryItem(id: string): Promise<void> {
   if (!supabase) throw new Error('Supabase is not configured');
-  const { error } = await supabase.from(TABLE).delete().eq('id', id);
-  if (error) throw error;
+
+  // Fetch artwork details before deletion.
+  const { data: item, error: fetchError } = await supabase
+    .from(TABLE)
+    .select('src, poster')
+    .eq('id', id)
+    .single();
+
+  if (fetchError) throw fetchError;
+
+  const bucketUrl = supabase.storage
+    .from(GALLERY_BUCKET)
+    .getPublicUrl('').data.publicUrl;
+
+  const prefix = bucketUrl.endsWith('/')
+    ? bucketUrl
+    : `${bucketUrl}/`;
+
+  const paths = [...new Set(
+    [item.src, item.poster]
+      .filter((url): url is string =>
+        typeof url === 'string' && url.startsWith(prefix)
+      )
+      .map((url) =>
+        decodeURIComponent(url.slice(prefix.length))
+      )
+      .filter(Boolean)
+  )];
+
+  // Delete the database record.
+  const { data: deleted, error: deleteError } = await supabase
+    .from(TABLE)
+    .delete()
+    .eq('id', id)
+    .select('id')
+    .single();
+
+  if (deleteError) throw deleteError;
+  if (!deleted) throw new Error('Artwork was not deleted');
+
+  // Remove uploaded files from Supabase Storage
+  // only if no remaining artwork references them.
+  for (const path of paths) {
+    const url = supabase.storage
+      .from(GALLERY_BUCKET)
+      .getPublicUrl(path).data.publicUrl;
+
+    const { count: srcCount, error: srcError } = await supabase
+      .from(TABLE)
+      .select('id', { count: 'exact', head: true })
+      .eq('src', url);
+
+    const { count: posterCount, error: posterError } = await supabase
+      .from(TABLE)
+      .select('id', { count: 'exact', head: true })
+      .eq('poster', url);
+
+    if (srcError || posterError) {
+      throw new Error(
+        'Artwork deleted, but storage cleanup could not be verified.'
+      );
+    }
+
+    if (srcCount === 0 && posterCount === 0) {
+      const { error: storageError } = await supabase.storage
+        .from(GALLERY_BUCKET)
+        .remove([path]);
+
+      if (storageError) {
+        throw new Error(
+          'Artwork deleted, but storage cleanup failed.'
+        );
+      }
+    }
+  }
 }
 
+/** Fetch paths of deleted static artworks. */
+export async function fetchDeletedStaticItems(): Promise<string[]> {
+  if (!supabase) throw new Error('Supabase is not configured');
+
+  const { data, error } = await supabase
+    .from('deleted_static_items')
+    .select('src');
+
+  if (error) throw error;
+
+  return (data ?? []).map((item) => item.src);
+}
+
+/** Hide a static artwork permanently from the gallery. */
+export async function deleteStaticGalleryItem(
+  src: string,
+): Promise<void> {
+  if (!supabase) throw new Error('Supabase is not configured');
+
+  const { error } = await supabase
+    .from('deleted_static_items')
+    .insert({ src });
+
+  if (error && error.code !== '23505') {
+    throw error;
+  }
+}
 export { isSupabaseConfigured };

@@ -8,6 +8,7 @@ import {
   uploadMedia,
   createGalleryItem,
   deleteGalleryItem,
+  deleteStaticGalleryItem,
 } from '../services/galleryService';
 
 const MAX_IMAGE_MB = 10;
@@ -258,14 +259,32 @@ export default function AdminPage() {
     window.scrollTo(0, 0);
   }, []);
 
-  const handleDelete = async (id: string) => {
-    if (!window.confirm('Delete this item? This cannot be undone.')) return;
-    setDeletingId(id);
+  const handleDelete = async (item: {
+    id?: string;
+    src: string;
+  }) => {
+    if (deletingId !== null) return;
+  
+    if (!window.confirm(
+      'Delete this artwork from the gallery?'
+    )) return;
+  
+    setDeletingId(item.id ?? item.src);
+  
     try {
-      await deleteGalleryItem(id);
+      if (item.id) {
+        // Delete Supabase artwork.
+        await deleteGalleryItem(item.id);
+      } else {
+        // Hide static artwork.
+        await deleteStaticGalleryItem(item.src);
+      }
+  
       refetch();
     } catch (err) {
-      window.alert(err instanceof Error ? err.message : 'Delete failed');
+      window.alert(
+        err instanceof Error ? err.message : 'Delete failed'
+      );
     } finally {
       setDeletingId(null);
     }
@@ -341,9 +360,9 @@ export default function AdminPage() {
                         {item.featured ? ' · featured' : ''}
                       </p>
                     </div>
-                    {item.id && (
+                    {isSupabaseConfigured && (
                       <button
-                        onClick={() => handleDelete(item.id as string)}
+                        onClick={() => handleDelete(item)}
                         disabled={deletingId === item.id}
                         className="absolute top-1 right-1 p-1.5 bg-[#080604]/80 text-red-400 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-500/20 disabled:opacity-60"
                         aria-label="Delete item"
